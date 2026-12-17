@@ -40,7 +40,7 @@ jobs:
 
     steps:
       - name: Setup Fortran
-        uses: gha3mi/setup-fortran-conda@dev
+        uses: gha3mi/setup-fortran-conda@main
         with:
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
@@ -72,7 +72,7 @@ jobs:
 
     steps:
       - name: Setup Fortran and MPI
-        uses: gha3mi/setup-fortran-conda@dev
+        uses: gha3mi/setup-fortran-conda@main
         with:
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
@@ -111,7 +111,7 @@ jobs:
 
     steps:
       - name: Setup Fortran
-        uses: gha3mi/setup-fortran-conda@dev
+        uses: gha3mi/setup-fortran-conda@main
         with:
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
@@ -147,7 +147,7 @@ jobs:
 
     steps:
       - name: Setup Fortran and MPI
-        uses: gha3mi/setup-fortran-conda@dev
+        uses: gha3mi/setup-fortran-conda@main
         with:
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
@@ -187,7 +187,7 @@ jobs:
 
     steps:
       - name: Setup Fortran
-        uses: gha3mi/setup-fortran-conda@dev
+        uses: gha3mi/setup-fortran-conda@main
         with:
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
@@ -223,7 +223,7 @@ jobs:
 
     steps:
       - name: Setup Fortran and MPI
-        uses: gha3mi/setup-fortran-conda@dev
+        uses: gha3mi/setup-fortran-conda@main
         with:
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}

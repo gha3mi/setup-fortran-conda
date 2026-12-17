@@ -1,3 +1,26 @@
+## [v0.18.4](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.3...v0.18.4) - 2026-12-17
+
+
+### Fixes
+
+* fix: resolve Linux Flang modules and authenticate AOMP release lookups (#220) ([43368116](https://github.com/gha3mi/setup-fortran-conda/commit/4336811603d8f320cb59460419f64fdad846bbd0)) by [@gha3mi](https://github.com/gha3mi)
+
+### Others
+
+* chore(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 (#216) ([d56e583a](https://github.com/gha3mi/setup-fortran-conda/commit/d56e583a98b0e55ef5207f3bfddeb40ca754f21c)) by [@dependabot[bot]](https://github.com/dependabot[bot])
+* Update README.md status table [ci skip] (#217) ([69cebc6a](https://github.com/gha3mi/setup-fortran-conda/commit/69cebc6a9bf5c84337cb358ab529203b790a6f94)) by [@gha3mi](https://github.com/gha3mi)
+* chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#219) ([1d1a315d](https://github.com/gha3mi/setup-fortran-conda/commit/1d1a315d21e5587319d3cd548f46c46846f5d177)) by [@dependabot[bot]](https://github.com/dependabot[bot])
+* Update README.md status table [ci skip] (#218) ([f38406b5](https://github.com/gha3mi/setup-fortran-conda/commit/f38406b5e18b42a220f824c73190882a52045ad7)) by [@gha3mi](https://github.com/gha3mi)
+
+
+### Contributors
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- [@gha3mi](https://github.com/gha3mi)
+
+
+
+Full Changelog: [v0.18.3...v0.18.4](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.3...v0.18.4)
+
 ## [v0.18.3](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.2...v0.18.3) - 2026-11-12
 
 

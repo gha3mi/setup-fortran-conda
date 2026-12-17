@@ -39,14 +39,9 @@ jobs:
         - {os: macos-latest,   compiler: lfortran,  compiler-version: "", extra-packages: ""}
 
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Setup Fortran
-        uses: ./
+        uses: gha3mi/setup-fortran-conda@dev
         with:
-          checkout-repo: false
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
           extra-packages: ${{ matrix.extra-packages }}
@@ -76,14 +71,9 @@ jobs:
         - {os: ubuntu-latest,  compiler: nvfortran,  compiler-version: "", mpi: hpcx,     mpi-version: ""}
 
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Setup Fortran and MPI
-        uses: ./
+        uses: gha3mi/setup-fortran-conda@dev
         with:
-          checkout-repo: false
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
           mpi: ${{ matrix.mpi }}
@@ -120,14 +110,9 @@ jobs:
         - {os: macos-latest,   compiler: lfortran,  compiler-version: "", extra-packages: ""}
 
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Setup Fortran
-        uses: ./
+        uses: gha3mi/setup-fortran-conda@dev
         with:
-          checkout-repo: false
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
           extra-packages: ${{ matrix.extra-packages }}
@@ -161,14 +146,9 @@ jobs:
         - {os: ubuntu-latest,  compiler: nvfortran,  compiler-version: "", mpi: hpcx,     mpi-version: ""}
 
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Setup Fortran and MPI
-        uses: ./
+        uses: gha3mi/setup-fortran-conda@dev
         with:
-          checkout-repo: false
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
           mpi: ${{ matrix.mpi }}
@@ -206,14 +186,9 @@ jobs:
         - {os: macos-latest,   compiler: gfortran,  compiler-version: "", extra-packages: ""}
 
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Setup Fortran
-        uses: ./
+        uses: gha3mi/setup-fortran-conda@dev
         with:
-          checkout-repo: false
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
           extra-packages: ${{ matrix.extra-packages }}
@@ -247,14 +222,9 @@ jobs:
         - {os: ubuntu-latest,  compiler: nvfortran,  compiler-version: "", mpi: hpcx,     mpi-version: ""}
 
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Setup Fortran and MPI
-        uses: ./
+        uses: gha3mi/setup-fortran-conda@dev
         with:
-          checkout-repo: false
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
           mpi: ${{ matrix.mpi }}

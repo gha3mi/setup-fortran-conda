@@ -56,6 +56,8 @@ function compareAompVersions(a, b) {
 }
 
 function httpsGetJson(url, redirects = 5) {
+  // Recheck the origin on each redirect so the token stays on the GitHub API.
+  const token = new URL(url).origin === env.GITHUB_API_URL ? env.GITHUB_TOKEN : '';
   return new Promise((resolve, reject) => {
     const req = https.get(
       url,
@@ -63,6 +65,7 @@ function httpsGetJson(url, redirects = 5) {
         headers: {
           'User-Agent': 'setup-fortran-conda',
           Accept: 'application/vnd.github+json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         timeout: 60000,
       },
@@ -78,7 +81,9 @@ function httpsGetJson(url, redirects = 5) {
 
         if (status < 200 || status >= 300) {
           res.resume();
-          reject(new Error(`Failed to fetch ${url}: HTTP ${status}`));
+          const limited = status === 429 || (status === 403 && res.headers['x-ratelimit-remaining'] === '0');
+          const reason = limited ? ' (GitHub API rate limit exceeded)' : '';
+          reject(new Error(`Failed to fetch ${url}: HTTP ${status}${reason}`));
           return;
         }
 

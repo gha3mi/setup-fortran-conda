@@ -243,47 +243,69 @@ async function setLinuxUlimits() {
 /* harmony export */   setup: () => (/* binding */ setup)
 /* harmony export */ });
 /* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3360);
-/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(6760);
-/* harmony import */ var _common_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(994);
+/* harmony import */ var node_child_process__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1421);
+/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3024);
+/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(6760);
+/* harmony import */ var _common_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(994);
 
 
 
+
+
+
+// Conda's driver looks under <arch>-conda-linux-gnu, while the runtime
+// ships intrinsic modules under <arch>-unknown-linux-gnu.
+function configureIntrinsicModules(prefix) {
+  const flang = (0,node_path__WEBPACK_IMPORTED_MODULE_3__.join)(prefix, 'bin', 'flang');
+  const query = (flag) => (0,node_child_process__WEBPACK_IMPORTED_MODULE_1__.execFileSync)(flang, [flag], { encoding: 'utf8' }).trim();
+  const modules = (0,node_path__WEBPACK_IMPORTED_MODULE_3__.join)(query('-print-resource-dir'), 'finclude', 'flang');
+  if (!(0,node_fs__WEBPACK_IMPORTED_MODULE_2__.existsSync)(modules)) return;
+
+  const target = query('-print-target-triple');
+  const packaged = target.replace('-conda-', '-unknown-');
+  const destination = (0,node_path__WEBPACK_IMPORTED_MODULE_3__.join)(modules, target);
+  if ((0,node_fs__WEBPACK_IMPORTED_MODULE_2__.existsSync)(destination) || !(0,node_fs__WEBPACK_IMPORTED_MODULE_2__.existsSync)((0,node_path__WEBPACK_IMPORTED_MODULE_3__.join)(modules, packaged, 'iso_fortran_env.mod'))) return;
+
+  (0,node_fs__WEBPACK_IMPORTED_MODULE_2__.symlinkSync)(packaged, destination, 'dir');
+}
 
 async function setup(version = '') {
-  (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .assertLinux */ .b4)();
+  (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .assertLinux */ .b4)();
 
   const packages = [
     version ? `flang=${version}` : 'flang',
     version ? `clangxx=${version}` : 'clangxx',
     'libflang-rt',
   ];
-  await (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .installCondaPackages */ .MA)(packages);
-  await (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .showCondaEnvironment */ .Qv)();
+  if (process.arch === 'x64') packages.push('flang-rt_linux-64');
+  await (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .installCondaPackages */ .MA)(packages);
+  await (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .showCondaEnvironment */ .Qv)();
 
-  const prefix = await (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .getCondaPrefix */ .s6)();
-  await (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .addExistingPaths */ .Bf)([(0,node_path__WEBPACK_IMPORTED_MODULE_1__.join)(prefix, 'bin')]);
+  const prefix = await (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .getCondaPrefix */ .s6)();
+  await (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .addExistingPaths */ .Bf)([(0,node_path__WEBPACK_IMPORTED_MODULE_3__.join)(prefix, 'bin')]);
 
   const ldLibraryPath = [
-    (0,node_path__WEBPACK_IMPORTED_MODULE_1__.join)(prefix, 'lib'),
+    (0,node_path__WEBPACK_IMPORTED_MODULE_3__.join)(prefix, 'lib'),
     process.env.LD_LIBRARY_PATH || '',
   ]
     .filter(Boolean)
     .join(':');
-  (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .exportEnv */ .EE)('LD_LIBRARY_PATH', ldLibraryPath);
+  (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .exportEnv */ .EE)('LD_LIBRARY_PATH', ldLibraryPath);
   (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .info */ .pq)(`Set LD_LIBRARY_PATH → ${ldLibraryPath}`);
+  configureIntrinsicModules(prefix);
 
-  await (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .verifyCommands */ .I6)([
+  await (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .verifyCommands */ .I6)([
     { command: 'flang', args: ['--version'] },
     { command: 'clang', args: ['--version'] },
     { command: 'clang++', args: ['--version'] },
   ]);
-  await (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .exportCompilerEnvironment */ .x7)(
-    (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .compilerEnvironment */ .HD)('flang', 'clang', 'clang++', {
+  await (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .exportCompilerEnvironment */ .x7)(
+    (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .compilerEnvironment */ .HD)('flang', 'clang', 'clang++', {
       LD_LIBRARY_PATH: ldLibraryPath,
     })
   );
-  await (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .setLinuxUlimits */ .QK)();
-  await (0,_common_js__WEBPACK_IMPORTED_MODULE_2__/* .exportProcessEnvironment */ .pI)();
+  await (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .setLinuxUlimits */ .QK)();
+  await (0,_common_js__WEBPACK_IMPORTED_MODULE_4__/* .exportProcessEnvironment */ .pI)();
 
   (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .info */ .pq)('✅ compiler setup complete');
 }

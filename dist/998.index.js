@@ -1,9 +1,9 @@
-export const id = 998;
-export const ids = [998];
-export const modules = {
+export const __webpack_esm_id__ = 998;
+export const __webpack_esm_ids__ = [998];
+export const __webpack_esm_modules__ = {
 
-/***/ 7998:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 7998
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   setup: () => (/* binding */ setup)
@@ -13,6 +13,6 @@ async function setup(_version = '') {
 }
 
 
-/***/ })
+/***/ }
 
 };

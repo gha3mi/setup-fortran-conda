@@ -1,15 +1,15 @@
-export const id = 841;
-export const ids = [841];
-export const modules = {
+export const __webpack_esm_id__ = 841;
+export const __webpack_esm_ids__ = [841];
+export const __webpack_esm_modules__ = {
 
-/***/ 5841:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 5841
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   installExtras: () => (/* binding */ installExtras)
 /* harmony export */ });
-/* harmony import */ var _actions_exec__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2876);
-/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3360);
+/* harmony import */ var _actions_exec__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(7450);
+/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(28);
 
 
 
@@ -32,6 +32,6 @@ async function installExtras(env = 'fortran', extras = [], fpmVersion = '') {
   (0,_actions_core__WEBPACK_IMPORTED_MODULE_1__/* .endGroup */ .N4)();
 }
 
-/***/ })
+/***/ }
 
 };
